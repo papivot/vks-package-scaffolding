@@ -1,7 +1,7 @@
 
 ## Create the scaffolding directoy
 ```shell
-./vks-package-scaffold.sh trivy-operator 0.0.6 us-central1-docker.pkg.dev/navneet-410819/whoami6443-public/vks-package
+./vks-package-scaffold.sh trivy-operator 0.0.6 my-awesome-registry.com/vks-package
 
 ```
 ## Add the helm repo, download the values.yaml, configure and modify and use it genrate a templatized yaml. 
@@ -34,13 +34,13 @@ package.yml
 ```shell
 ./vks-package-repo.sh vks-custom-packages trivy-operator
 
-imgpkg push -b us-central1-docker.pkg.dev/navneet-410819/whoami6443-public/vks-package/vks-custom-packages:0.0.1 -f ./vks-custom-packages
+imgpkg push -b my-awesome-registry.com/vks-package/vks-custom-packages:0.0.1 -f ./vks-custom-packages
 ```
 
 ## Validation of Package repository services package properly -
 
 ```shell
-vcf package repository add vks-custom-packages --url us-central1-docker.pkg.dev/navneet-410819/whoami6443-public/vks-package/vks-custom-packages:0.0.1 -n tkg-system
+vcf package repository add vks-custom-packages --url umy-awesome-registry.com/vks-package/vks-custom-packages:0.0.1 -n tkg-system
 vcf package available list -n tkg-system --wide
 vcf package install trivy-pkg -n tkg-system --package trivy-operator.fling.vsphere.vmware.com --version 0.0.6
 vcf package installed list -n tkg-system 
@@ -99,7 +99,7 @@ metadata:
 spec:
   fetch:
     imgpkgBundle:
-      imageURL: us-central1-docker.pkg.dev/navneet-410819/whoami6443-public/vks-package/vks-custom-packages:0.0.1
+      imageURL: my-awesome-registry.com/vks-package/vks-custom-packages:0.0.1
   targetRepositoryName: custom-packages
   version: 0.0.1
 ---
