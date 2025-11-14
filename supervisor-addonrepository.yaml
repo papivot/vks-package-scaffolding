@@ -1,0 +1,31 @@
+apiVersion: addons.kubernetes.vmware.com/v1alpha1
+kind: AddonRepository
+metadata:
+  name: custom-addonrepository-0.0.1
+  namespace: vmware-system-vks-public
+  annotations:
+    addons.kubernetes.vmware.com/package-offerings: |
+      {
+        "repositoryVersion": "0.0.1",
+        "packages": {
+          "trivy-operator.fling.vsphere.vmware.com": {
+            "versions": ["0.0.5"]
+          }
+        }
+      }
+spec:
+  fetch:
+    imgpkgBundle:
+      imageURL: us-central1-docker.pkg.dev/navneet-410819/whoami6443-public/vks-package/vks-custom-packages:0.0.1
+  targetRepositoryName: custom-packages
+  version: 0.0.1
+---
+apiVersion: addons.kubernetes.vmware.com/v1alpha1
+kind: AddonRepositoryInstall
+metadata:
+  name: custom-addon-repo-install
+  namespace: vmware-system-vks-public
+spec:
+  addonRepositoryRef:
+    name: custom-addonrepository-0.0.1
+    namespace: vmware-system-vks-public

@@ -1,0 +1,4 @@
+#@data/values
+---
+#! The namespace in which to deploy trivy-operator.
+namespace: trivy-operator

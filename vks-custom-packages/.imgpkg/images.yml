@@ -1,0 +1,7 @@
+---
+apiVersion: imgpkg.carvel.dev/v1alpha1
+images:
+- annotations:
+    kbld.carvel.dev/id: us-central1-docker.pkg.dev/navneet-410819/whoami6443-public/vks-package/trivy-operator@sha256:cf5d24e7cf333d55fbbc5b0f3a29f6eda79628e60a2fbeddbe6404fc7987d1e0
+  image: us-central1-docker.pkg.dev/navneet-410819/whoami6443-public/vks-package/trivy-operator@sha256:cf5d24e7cf333d55fbbc5b0f3a29f6eda79628e60a2fbeddbe6404fc7987d1e0
+kind: ImagesLock

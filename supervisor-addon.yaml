@@ -1,0 +1,34 @@
+apiVersion: addons.kubernetes.vmware.com/v1alpha1
+kind: Addon
+metadata:
+  name: trivy-operator
+  namespace: vmware-system-vks-public
+  labels:
+    addon.kubernetes.vmware.com/addon-name: trivy-operator
+  ownerReferences:
+  - apiVersion: data.packaging.carvel.dev/v1alpha1
+    kind: PackageMetadata
+    name: trivy-operator.fling.vsphere.vmware.com
+    uid: 1fcc9aab-54e6-4186-a32e-f741e4fda8d6 # kubectl get pkgm -n vmware-system-vks-public trivy-operator.fling.vsphere.vmware.com -o json |jq -r '.metadata.uid'
+spec:
+  description: Trivy operator
+---
+apiVersion: addons.kubernetes.vmware.com/v1alpha1
+kind: AddonRelease
+metadata:
+  name: trivy-operator.fling.vsphere.vmware.com.0.0.6
+  namespace: vmware-system-vks-public
+  labels:
+    addon.kubernetes.vmware.com/addon-name: trivy-operator
+  ownerReferences:
+  - apiVersion: data.packaging.carvel.dev/v1alpha1
+    kind: Package
+    name: trivy-operator.fling.vsphere.vmware.com.0.0.6
+    uid: ab27cd57-1462-4c17-96cd-bb17d9607575 # kubectl get pkg  -n vmware-system-vks-public trivy-operator.fling.vsphere.vmware.com.0.0.5 -o json|jq  -r '.metadata.uid'
+spec:
+  addonRef:
+    name: trivy-operator
+  package:
+    refName: trivy-operator.fling.vsphere.vmware.com
+    version: 0.0.6
+  version: 0.0.6
